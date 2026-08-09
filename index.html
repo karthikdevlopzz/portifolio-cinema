@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Lohith Karthikeya — Filmmaker, Writer, Director</title>
+<meta name="description" content="Short films and original screenplays by Lohith Karthikeya — filmmaker, writer and director." />
+<meta property="og:title" content="Lohith Karthikeya — Filmmaker, Writer, Director" />
+<meta property="og:description" content="I write stories. I build worlds. I turn them into cinema." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   DESIGN TOKENS
+   ============================================================ */
+:root{
+  --ink:#08080A;
+  --char:#101014;
+  --slate:#17171C;
+  --crimson:#A50F1B;
+  --ember:#E23B44;
+  --bone:#F2ECE3;
+  --ash:#8B857D;
+
+  --line:rgba(242,236,227,.10);
+  --line-2:rgba(242,236,227,.18);
+  --glass:rgba(242,236,227,.035);
+
+  --ff-display:'Bodoni Moda',Didot,'Bodoni MT','Playfair Display',Georgia,serif;
+  --ff-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ff-mono:'Courier Prime','Courier New',ui-monospace,monospace;
+
+  --pad:clamp(1.25rem,5vw,4.5rem);
+  --maxw:1320px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --nav-h:76px;
+}
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;background:var(--ink);color:var(--bone);
+  font-family:var(--ff-body);font-weight:300;font-size:16px;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.is-locked{overflow:hidden}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--crimson);color:var(--bone)}
+:focus-visible{outline:2px solid var(--ember);outline-offset:3px;border-radius:2px}
+
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:#26262c;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:var(--crimson)}
+
+/* ============================================================
+   ATMOSPHERE — grain, vignette, mouse light, progress
+   ============================================================ */
+.grain{
+  position:fixed;inset:-150%;z-index:90;pointer-events:none;opacity:.055;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grainShift 700ms steps(3) infinite;will-change:transform;
+}
+@keyframes grainShift{
+  0%{transform:translate(0,0)}33%{transform:translate(-2%,1.5%)}66%{transform:translate(1.5%,-1%)}100%{transform:translate(0,0)}
+}
+.vignette{
+  position:fixed;inset:0;z-index:88;pointer-events:none;
+  background:radial-gradient(120% 85% at 50% 45%,transparent 38%,rgba(0,0,0,.55) 82%,rgba(0,0,0,.85) 100%);
+}
+.cursor-light{
+  position:fixed;top:0;left:0;width:640px;height:640px;margin:-320px 0 0 -320px;z-index:1;
+  pointer-events:none;opacity:0;transition:opacity .8s ease;
+  background:radial-gradient(circle,rgba(165,15,27,.16) 0%,rgba(165,15,27,.05) 35%,transparent 68%);
+  will-change:transform;
+}
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:100%;z-index:95;transform-origin:0 50%;
+  transform:scaleX(0);background:linear-gradient(90deg,var(--crimson),var(--ember));
+}
+.top-cut{
+  position:fixed;inset:0;z-index:210;background:#000;opacity:0;pointer-events:none;
+  transition:opacity 1.15s var(--ease);
+}
+.top-cut.is-cutting{transition:none;opacity:1}
+
+/* ============================================================
+   INTRO TITLE CARD
+   ============================================================ */
+.intro{
+  position:fixed;inset:0;z-index:200;background:var(--ink);
+  display:grid;place-items:center;text-align:center;
+  transition:opacity 1s var(--ease),visibility 1s;
+}
+.intro.gone{opacity:0;visibility:hidden}
+.intro__fade{font-family:var(--ff-mono);font-size:.78rem;letter-spacing:.34em;color:var(--ash);opacity:0;animation:iFade .7s var(--ease) .15s forwards}
+.intro__name{
+  font-family:var(--ff-display);font-weight:400;letter-spacing:.16em;text-transform:uppercase;
+  font-size:clamp(1.5rem,5.5vw,3.2rem);margin:1.1rem 0 .6rem;opacity:0;
+  animation:iFade 1s var(--ease) .65s forwards;
+}
+.intro__role{font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.4em;color:var(--crimson);opacity:0;animation:iFade .9s var(--ease) 1.05s forwards}
+.intro__bar{position:absolute;left:50%;bottom:14%;width:0;height:1px;background:var(--line-2);transform:translateX(-50%);animation:iBar 1.6s var(--ease) .4s forwards}
+.intro__skip{position:absolute;right:var(--pad);bottom:2rem;font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.24em;color:var(--ash);opacity:0;animation:iFade .6s ease 1.6s forwards}
+@keyframes iFade{to{opacity:1}}
+@keyframes iBar{to{width:min(280px,42vw)}}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:80;height:var(--nav-h);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 var(--pad);transition:background .5s ease,backdrop-filter .5s ease,border-color .5s ease,height .5s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.nav.is-stuck{
+  height:64px;background:rgba(8,8,10,.72);backdrop-filter:blur(16px) saturate(120%);
+  -webkit-backdrop-filter:blur(16px) saturate(120%);border-bottom-color:var(--line);
+}
+.brand{display:flex;align-items:baseline;gap:.7rem;letter-spacing:.2em}
+.brand__mark{
+  font-family:var(--ff-display);font-size:1.02rem;font-weight:500;text-transform:uppercase;letter-spacing:.22em;
+}
+.brand__dot{width:5px;height:5px;background:var(--crimson);border-radius:50%;display:inline-block;box-shadow:0 0 12px var(--ember)}
+.nav__links{display:flex;gap:1.55rem;align-items:center}
+.nav__link{
+  position:relative;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.2em;
+  color:var(--ash);transition:color .4s ease;padding:.4rem 0;text-transform:uppercase;
+}
+.nav__link::after{
+  content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--crimson);
+  transform:scaleX(0);transform-origin:100% 50%;transition:transform .5s var(--ease);
+}
+.nav__link:hover,.nav__link.is-active{color:var(--bone)}
+.nav__link:hover::after,.nav__link.is-active::after{transform:scaleX(1);transform-origin:0 50%}
+.nav__burger{display:none;width:42px;height:42px;position:relative;z-index:120}
+.nav__burger span{
+  position:absolute;left:9px;width:24px;height:1px;background:var(--bone);
+  transition:transform .5s var(--ease),opacity .3s ease,width .4s var(--ease);
+}
+.nav__burger span:nth-child(1){top:17px}
+.nav__burger span:nth-child(2){top:24px;width:16px}
+.nav__burger.is-open span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
+.nav__burger.is-open span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg);width:24px}
+
+.menu{
+  position:fixed;inset:0;z-index:110;background:var(--ink);
+  display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);
+  clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--ease);
+  visibility:hidden;
+}
+.menu.is-open{clip-path:inset(0 0 0 0);visibility:visible}
+.menu__slug{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.28em;color:var(--crimson);margin-bottom:2rem}
+.menu__link{
+  display:block;font-family:var(--ff-display);font-size:clamp(2rem,10vw,3.4rem);font-weight:400;
+  letter-spacing:.02em;padding:.28em 0;border-bottom:1px solid var(--line);
+  opacity:0;transform:translateY(28px);transition:opacity .6s var(--ease),transform .6s var(--ease),color .3s ease;
+}
+.menu.is-open .menu__link{opacity:1;transform:none}
+.menu__link:active{color:var(--ember)}
+.menu__foot{margin-top:2.5rem;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.22em;color:var(--ash)}
+
+/* ============================================================
+   LAYOUT PRIMITIVES
+   ============================================================ */
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--pad);position:relative;z-index:2}
+.sec{position:relative;padding-block:clamp(5.5rem,13vh,9.5rem);scroll-margin-top:70px}
+.sec--tight{padding-block:clamp(4rem,9vh,7rem)}
+.rule{height:1px;background:var(--line);border:0;margin:0}
+
+/* screenplay slugline eyebrow — the structural device of the site */
+.slug{
+  display:flex;align-items:center;gap:.9rem;font-family:var(--ff-mono);
+  font-size:clamp(.6rem,1.5vw,.72rem);letter-spacing:.26em;color:var(--ash);
+  text-transform:uppercase;margin:0 0 1.6rem;
+}
+.slug::before{content:"";width:34px;height:1px;background:var(--crimson);flex:none}
+.slug em{font-style:normal;color:var(--crimson)}
+
+.h-xl{
+  font-family:var(--ff-display);font-weight:400;letter-spacing:-.015em;line-height:.94;
+  font-size:clamp(2.6rem,8.2vw,6.6rem);margin:0;
+}
+.h-lg{
+  font-family:var(--ff-display);font-weight:400;letter-spacing:-.01em;line-height:1;
+  font-size:clamp(2.1rem,6vw,4.4rem);margin:0;
+}
+.h-md{font-family:var(--ff-display);font-weight:400;font-size:clamp(1.4rem,3vw,2rem);line-height:1.12;margin:0}
+.lede{color:#cbc4ba;font-size:clamp(1rem,1.6vw,1.16rem);max-width:56ch;line-height:1.75;font-weight:300}
+.dim{color:var(--ash)}
+.meta{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+.accent{color:var(--ember)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.line{overflow:hidden;display:block}
+.line>span{display:block;transform:translateY(115%);transition:transform 1.15s var(--ease)}
+.line.in>span{transform:none}
+
+/* buttons */
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:.85rem;
+  padding:1.05rem 2rem;border:1px solid var(--line-2);overflow:hidden;isolation:isolate;
+  font-family:var(--ff-mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--bone);transition:color .45s ease,border-color .45s ease,transform .25s var(--ease);
+  will-change:transform;
+}
+.btn::before{
+  content:"";position:absolute;inset:0;background:var(--crimson);
+  transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease);z-index:-1;
+}
+.btn:hover{border-color:var(--crimson)}
+.btn:hover::before{transform:scaleY(1)}
+.btn span{position:relative;z-index:1}
+.btn__arrow{position:relative;z-index:1;transition:transform .45s var(--ease)}
+.btn:hover .btn__arrow{transform:translateX(5px)}
+.btn--solid{background:var(--crimson);border-color:var(--crimson)}
+.btn--solid::before{background:var(--ember)}
+.btn--ghost{border-color:var(--line)}
+.btn--sm{padding:.8rem 1.4rem;font-size:.64rem}
+
+/* film-perforation divider */
+.perf{
+  height:26px;width:100%;opacity:.32;
+  background:
+    repeating-linear-gradient(90deg,transparent 0 14px,rgba(242,236,227,.22) 14px 24px,transparent 24px 38px) center/auto 8px no-repeat,
+    linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat;
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;
+  padding-bottom:clamp(3rem,9vh,6rem);overflow:hidden;
+  background:
+    radial-gradient(78% 62% at 74% 38%,rgba(165,15,27,.20),transparent 62%),
+    radial-gradient(60% 50% at 12% 88%,rgba(242,236,227,.05),transparent 65%),
+    linear-gradient(#0b0b0f,#08080a 62%);
+}
+#stage{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:0;transition:opacity 2s ease}
+#stage.ready{opacity:1}
+.hero::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(8,8,10,.95) 4%,rgba(8,8,10,.45) 42%,transparent 70%);
+}
+.hero__inner{position:relative;z-index:3;width:100%}
+.hero__eyebrow{
+  font-family:var(--ff-mono);font-size:clamp(.62rem,1.6vw,.76rem);letter-spacing:.34em;
+  color:var(--bone);margin:0 0 clamp(1.2rem,3vw,2rem);display:flex;align-items:center;gap:.85rem;flex-wrap:wrap;
+}
+.hero__eyebrow i{width:6px;height:6px;background:var(--crimson);display:inline-block;border-radius:50%;box-shadow:0 0 14px var(--ember);animation:pulse 3.2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+.hero__title{
+  font-family:var(--ff-display);font-weight:400;font-size:clamp(2.9rem,10.5vw,9rem);
+  line-height:.9;letter-spacing:-.028em;margin:0 0 clamp(1.4rem,3vw,2.2rem);text-transform:uppercase;
+}
+.hero__title .thin{font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.01em}
+.hero__sub{max-width:44ch;color:#c9c2b8;font-size:clamp(.98rem,1.5vw,1.14rem);margin:0 0 clamp(2rem,4vw,3rem);line-height:1.7}
+.hero__cta{display:flex;flex-wrap:wrap;gap:1rem}
+.hero__foot{
+  position:absolute;left:var(--pad);right:var(--pad);bottom:1.4rem;z-index:3;
+  display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;
+  font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.24em;color:var(--ash);
+}
+.scrollcue{display:flex;align-items:center;gap:.8rem}
+.scrollcue__bar{width:1px;height:44px;background:linear-gradient(var(--crimson),transparent);position:relative;overflow:hidden}
+.scrollcue__bar::after{content:"";position:absolute;top:-44px;left:0;width:1px;height:44px;background:var(--bone);animation:cue 2.6s var(--ease) infinite}
+@keyframes cue{0%{transform:translateY(0)}70%,100%{transform:translateY(88px)}}
+#tc{color:#b9b2a8}
+
+/* ============================================================
+   INTERESTS
+   ============================================================ */
+.int-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(1.5rem,4vw,4rem);align-items:end;margin-bottom:clamp(2.5rem,5vw,4rem)}
+.int-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(.6rem,1vw,1rem)}
+.icard{
+  position:relative;padding:1.5rem 1.15rem 1.35rem;min-height:172px;
+  background:linear-gradient(160deg,rgba(242,236,227,.045),rgba(242,236,227,.012));
+  border:1px solid var(--line);overflow:hidden;isolation:isolate;
+  transform-style:preserve-3d;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .5s var(--ease),border-color .5s ease,background .5s ease;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.icard::before{
+  content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .5s ease;
+  background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(165,15,27,.42),transparent 70%);
+}
+.icard:hover{border-color:rgba(165,15,27,.55);background:linear-gradient(160deg,rgba(242,236,227,.075),rgba(242,236,227,.02))}
+.icard:hover::before{opacity:1}
+.icard__no{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.2em;color:var(--crimson)}
+.icard__name{
+  font-family:var(--ff-display);font-size:clamp(1rem,1.35vw,1.22rem);line-height:1.12;
+  text-transform:uppercase;letter-spacing:.02em;margin:.9rem 0 .45rem;transform:translateZ(28px);
+}
+.icard__note{font-size:.78rem;color:var(--ash);line-height:1.5;transform:translateZ(14px)}
+
+/* ============================================================
+   FILMS
+   ============================================================ */
+.films{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(1.2rem,2.4vw,2.4rem)}
+.film{
+  position:relative;transform-style:preserve-3d;
+  transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .55s var(--ease);
+}
+.film__frame{
+  position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--char);
+  border:1px solid var(--line);
+}
+.film__img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:grayscale(.55) contrast(1.12) brightness(.62);
+  transform:scale(1.02);transition:transform 1.1s var(--ease),filter .8s ease;
+}
+.film:hover .film__img{transform:scale(1.09);filter:grayscale(.05) contrast(1.06) brightness(.86)}
+.film__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(8,8,10,.94) 6%,rgba(8,8,10,.35) 48%,rgba(8,8,10,.12) 100%);
+  transition:opacity .6s ease;
+}
+.film__bars::before,.film__bars::after{
+  content:"";position:absolute;left:0;right:0;height:0;background:var(--ink);transition:height .6s var(--ease);z-index:3;
+}
+.film__bars::before{top:0}
+.film__bars::after{bottom:0}
+.film:hover .film__bars::before,.film:hover .film__bars::after{height:22px}
+.film__slate{
+  position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;
+  background:
+    radial-gradient(120% 120% at 30% 20%,rgba(165,15,27,.30),transparent 60%),
+    repeating-linear-gradient(135deg,#121216 0 12px,#0e0e12 12px 24px);
+}
+.film__slate p{font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.24em;color:var(--ash);margin:.8rem 0 0}
+.film__slate h4{font-family:var(--ff-display);font-size:clamp(1.3rem,3vw,2rem);margin:0;text-transform:uppercase;letter-spacing:.04em;opacity:.62}
+.film__play{
+  position:absolute;left:50%;top:50%;z-index:4;transform:translate(-50%,-50%) scale(.82);
+  width:74px;height:74px;border:1px solid var(--line-2);border-radius:50%;
+  display:grid;place-items:center;opacity:0;transition:opacity .5s ease,transform .6s var(--ease),background .4s ease,border-color .4s ease;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);background:rgba(8,8,10,.35);
+}
+.film:hover .film__play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.film__play:hover{background:var(--crimson);border-color:var(--crimson)}
+.film__tag{
+  position:absolute;top:1rem;left:1rem;z-index:4;font-family:var(--ff-mono);font-size:.6rem;
+  letter-spacing:.22em;padding:.42rem .7rem;background:rgba(8,8,10,.6);border:1px solid var(--line);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.film__over{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:1.5rem;transform:translateZ(45px)}
+.film__title{
+  font-family:var(--ff-display);font-size:clamp(1.5rem,3.4vw,2.5rem);line-height:1;margin:0 0 .5rem;
+  text-transform:uppercase;letter-spacing:.01em;color:#ddd6cc;transition:color .5s ease,text-shadow .5s ease;
+}
+.film:hover .film__title{color:#fff;text-shadow:0 0 34px rgba(226,59,68,.45)}
+.film__row{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-family:var(--ff-mono);font-size:.63rem;letter-spacing:.18em;color:var(--ash);text-transform:uppercase}
+.film__row b{color:#c4bdb3;font-weight:400}
+.film__body{padding:1.35rem .1rem 0}
+.film__desc{font-size:.92rem;color:#b6afa6;line-height:1.65;margin:0 0 1.1rem;max-width:52ch}
+.film__acts{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+/* youtube link input */
+.yt-add{margin-top:1rem;border:1px dashed var(--line-2);padding:.9rem 1rem;background:rgba(242,236,227,.02)}
+.yt-add label{display:block;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.2em;color:var(--ash);margin-bottom:.6rem;text-transform:uppercase}
+.yt-add__row{display:flex;gap:.5rem;flex-wrap:wrap}
+.fld{
+  flex:1 1 200px;min-width:0;background:transparent;border:0;border-bottom:1px solid var(--line-2);
+  padding:.55rem .1rem;font-family:var(--ff-mono);font-size:.76rem;color:var(--bone);transition:border-color .35s ease;
+}
+.fld::placeholder{color:#5c574f}
+.fld:focus{outline:none;border-bottom-color:var(--crimson)}
+.hint{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.12em;color:#67615a;margin:.6rem 0 0;line-height:1.6}
+
+/* ============================================================
+   SCREENPLAYS
+   ============================================================ */
+.scripts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.1rem,2.2vw,2rem)}
+.script{
+  position:relative;cursor:pointer;transform-style:preserve-3d;
+  transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(0);
+  transition:transform .55s var(--ease);
+}
+.script__stack{position:relative;aspect-ratio:1/1.36}
+.script__stack::before,.script__stack::after{
+  content:"";position:absolute;inset:0;background:#e8e2d6;border:1px solid #cec8bb;
+  transition:transform .6s var(--ease),opacity .6s ease;opacity:.5;
+}
+.script__stack::before{transform:translate(7px,7px) rotate(1.4deg)}
+.script__stack::after{transform:translate(3.5px,3.5px) rotate(.6deg);opacity:.75}
+.script:hover .script__stack::before{transform:translate(12px,11px) rotate(2.4deg)}
+.script:hover .script__stack::after{transform:translate(6px,6px) rotate(1.1deg)}
+.script__stack--photo::before,.script__stack--photo::after{content:none}
+.script__page{
+  position:absolute;inset:0;background:#f4efe4;color:#1a1a1a;padding:clamp(1.2rem,2vw,2rem);
+  display:flex;flex-direction:column;justify-content:center;text-align:center;
+  box-shadow:0 30px 70px rgba(0,0,0,.66);overflow:hidden;
+  transition:box-shadow .6s ease,transform .6s var(--ease);
+}
+.script:hover .script__page{box-shadow:0 44px 96px rgba(0,0,0,.8),0 0 0 1px rgba(165,15,27,.4)}
+.script__page::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='.32'/%3E%3C/svg%3E");
+  mix-blend-mode:multiply;
+}
+.script__page::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(115deg,rgba(0,0,0,.14) 0%,transparent 30%,transparent 72%,rgba(0,0,0,.2) 100%);
+}
+.script__page--photo{background:#000}
+.script__page--photo::before,.script__page--photo::after{content:none}
+.script__ttl{
+  font-family:var(--ff-mono);font-weight:700;font-size:clamp(.95rem,1.7vw,1.28rem);
+  text-transform:uppercase;letter-spacing:.06em;line-height:1.35;margin:0 0 1.1rem;position:relative;z-index:2;
+}
+.script__by{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.1em;color:#4a4a4a;margin:0;position:relative;z-index:2}
+.script__name{font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.1em;color:#1a1a1a;margin:.35rem 0 0;position:relative;z-index:2}
+.script__hr{width:44px;height:1px;background:#b9b2a4;margin:1.2rem auto;position:relative;z-index:2}
+.script__stat{
+  position:absolute;left:0;right:0;bottom:0;padding:.7rem 1rem;z-index:2;
+  display:flex;justify-content:space-between;font-family:var(--ff-mono);font-size:.56rem;
+  letter-spacing:.16em;color:#5f594e;text-transform:uppercase;border-top:1px solid rgba(0,0,0,.13);
+}
+.script__badge{
+  position:absolute;top:0;right:0;z-index:3;background:var(--crimson);color:var(--bone);
+  font-family:var(--ff-mono);font-size:.54rem;letter-spacing:.18em;padding:.35rem .6rem;text-transform:uppercase;
+}
+.script__foot{padding:1.1rem .15rem 0}
+.script__logl{font-size:.86rem;color:#a9a29a;line-height:1.6;margin:.5rem 0 0}
+.script__open{
+  display:inline-flex;align-items:center;gap:.5rem;margin-top:.85rem;
+  font-family:var(--ff-mono);font-size:.63rem;letter-spacing:.2em;color:var(--bone);text-transform:uppercase;
+}
+.script__open i{width:16px;height:1px;background:var(--crimson);display:inline-block;transition:width .45s var(--ease)}
+.script:hover .script__open i{width:30px}
+
+/* ============================================================
+   SCREENPLAY DETAIL OVERLAY
+   ============================================================ */
+.detail{
+  position:fixed;inset:0;z-index:150;background:var(--ink);overflow-y:auto;
+  clip-path:inset(100% 0 0 0);transition:clip-path .8s var(--ease);visibility:hidden;
+}
+.detail.is-open{clip-path:inset(0 0 0 0);visibility:visible}
+.detail__close{
+  position:fixed;top:1.4rem;right:var(--pad);z-index:5;display:flex;align-items:center;gap:.7rem;
+  font-family:var(--ff-mono);font-size:.64rem;letter-spacing:.24em;color:var(--ash);
+  padding:.7rem 1rem;border:1px solid var(--line);background:rgba(8,8,10,.75);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:color .3s,border-color .3s;
+}
+.detail__close:hover{color:var(--bone);border-color:var(--crimson)}
+.detail__in{max-width:960px;margin:0 auto;padding:clamp(5rem,12vh,8rem) var(--pad) 6rem}
+.detail__ttl{font-family:var(--ff-display);font-size:clamp(2.2rem,7vw,5rem);line-height:.98;margin:.6rem 0 1.2rem;text-transform:uppercase;letter-spacing:-.01em}
+.detail__meta{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.2em;color:var(--ash);text-transform:uppercase;padding-bottom:1.6rem;border-bottom:1px solid var(--line)}
+.detail__block{padding:2.4rem 0;border-bottom:1px solid var(--line)}
+.detail__label{font-family:var(--ff-mono);font-size:.63rem;letter-spacing:.28em;color:var(--crimson);text-transform:uppercase;margin:0 0 1rem}
+.detail__logline{font-family:var(--ff-display);font-size:clamp(1.25rem,2.7vw,1.95rem);line-height:1.4;font-style:italic;color:#e6dfd5;margin:0;max-width:44ch}
+.detail__text{color:#b6afa6;line-height:1.85;margin:0;max-width:66ch;white-space:pre-line}
+.detail__acts{display:flex;flex-wrap:wrap;gap:.9rem;padding-top:2.4rem}
+.pdfbox{margin-top:1.4rem;border:1px solid var(--line);background:var(--glass);padding:1.2rem}
+.pdfview{width:100%;height:min(74vh,760px);border:1px solid var(--line);margin-top:1.2rem;background:#111}
+
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,5vw,5rem);align-items:start}
+.portrait{position:relative;aspect-ratio:3/4;background:var(--char);border:1px solid var(--line);overflow:hidden}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.1)}
+.portrait__ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:2rem;
+  background:radial-gradient(120% 100% at 50% 0%,rgba(165,15,27,.22),transparent 62%),repeating-linear-gradient(180deg,#121216 0 14px,#0f0f13 14px 28px)}
+.portrait::after{
+  content:"";position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;
+  border-left:14px solid transparent;border-right:14px solid transparent;
+  background:
+    repeating-linear-gradient(180deg,transparent 0 10px,rgba(242,236,227,.13) 10px 20px) left/8px 100% no-repeat,
+    repeating-linear-gradient(180deg,transparent 0 10px,rgba(242,236,227,.13) 10px 20px) right/8px 100% no-repeat;
+}
+.about__p{color:#b8b1a8;line-height:1.85;margin:0 0 1.2rem;max-width:62ch}
+.about__grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2.4rem;padding-top:2.4rem;border-top:1px solid var(--line)}
+.skills{list-style:none;margin:.9rem 0 0;padding:0}
+.skills li{
+  display:flex;align-items:center;gap:.7rem;padding:.55rem 0;border-bottom:1px solid var(--line);
+  font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#c0b9b0;
+}
+.skills li::before{content:"";width:5px;height:5px;background:var(--crimson);transform:rotate(45deg);flex:none}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.contact__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,6rem);align-items:start;width:100%}
+.form{display:grid;gap:1.7rem}
+.field{position:relative}
+.field label{display:block;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.24em;color:var(--ash);text-transform:uppercase;margin-bottom:.6rem}
+.field input,.field textarea{
+  width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-2);
+  padding:.7rem 0;font-size:.98rem;font-family:var(--ff-body);font-weight:300;color:var(--bone);
+  transition:border-color .4s ease;resize:vertical;
+}
+.field input:focus,.field textarea:focus{outline:none;border-bottom-color:var(--crimson)}
+.form__note{font-family:var(--ff-mono);font-size:.63rem;letter-spacing:.14em;color:var(--ash);min-height:1.2em}
+.links{display:grid;gap:.2rem;margin-top:2.4rem}
+.link{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.05rem 0;
+  border-bottom:1px solid var(--line);font-family:var(--ff-mono);font-size:.72rem;letter-spacing:.2em;
+  text-transform:uppercase;transition:color .4s ease,padding-left .4s var(--ease);color:#c2bbb2;
+}
+.link:hover{color:var(--bone);padding-left:.7rem}
+.link span{display:flex;align-items:center;gap:.9rem}
+.link svg{width:15px;height:15px;flex:none;opacity:.72}
+.link i{font-style:normal;color:var(--ash);transition:transform .4s var(--ease),color .4s ease}
+.link:hover i{transform:translateX(5px);color:var(--ember)}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.foot{padding:clamp(3rem,6vw,5rem) 0 2.4rem;border-top:1px solid var(--line);position:relative;z-index:2}
+.foot__top{display:grid;grid-template-columns:1.3fr .7fr;gap:2.5rem;align-items:start}
+.foot__name{font-family:var(--ff-display);font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:.06em;margin:0}
+.foot__role{font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.3em;color:var(--crimson);margin:.7rem 0 1.4rem}
+.foot__quote{font-family:var(--ff-display);font-style:italic;color:#a9a29a;font-size:clamp(1rem,1.8vw,1.24rem);max-width:38ch;margin:0;line-height:1.5}
+.foot__nav{display:grid;gap:.55rem}
+.foot__nav a{font-family:var(--ff-mono);font-size:.68rem;letter-spacing:.2em;color:var(--ash);text-transform:uppercase;transition:color .35s ease}
+.foot__nav a:hover{color:var(--bone)}
+.foot__bot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;margin-top:clamp(2.5rem,5vw,4rem);padding-top:1.6rem;border-top:1px solid var(--line);font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.2em;color:#67615a}
+.socials{display:flex;gap:.6rem}
+.socials a{width:38px;height:38px;border:1px solid var(--line);display:grid;place-items:center;transition:border-color .4s ease,background .4s ease,transform .4s var(--ease)}
+.socials a:hover{border-color:var(--crimson);background:rgba(165,15,27,.14);transform:translateY(-3px)}
+.socials svg{width:15px;height:15px;opacity:.8}
+
+/* ============================================================
+   LIGHTBOX
+   ============================================================ */
+.lb{
+  position:fixed;inset:0;z-index:160;background:rgba(4,4,6,.94);display:grid;place-items:center;padding:var(--pad);
+  opacity:0;visibility:hidden;transition:opacity .5s ease,visibility .5s;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+}
+.lb.is-open{opacity:1;visibility:visible}
+.lb__box{width:min(1100px,100%);aspect-ratio:16/9;background:#000;border:1px solid var(--line);transform:scale(.96);transition:transform .6s var(--ease)}
+.lb.is-open .lb__box{transform:scale(1)}
+.lb__box iframe{width:100%;height:100%;border:0;display:block}
+.lb__x{position:absolute;top:1.4rem;right:var(--pad);font-family:var(--ff-mono);font-size:.66rem;letter-spacing:.24em;color:var(--ash);padding:.6rem .9rem;border:1px solid var(--line)}
+.lb__x:hover{color:var(--bone);border-color:var(--crimson)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1080px){
+  .int-grid{grid-template-columns:repeat(3,1fr)}
+  .scripts{grid-template-columns:repeat(2,1fr)}
+  .about{grid-template-columns:1fr;gap:2.5rem}
+  .portrait{max-width:340px}
+  .contact__grid{grid-template-columns:1fr;gap:3rem}
+  .int-head{grid-template-columns:1fr;align-items:start}
+}
+@media (max-width:820px){
+  :root{--nav-h:64px}
+  .nav__links{display:none}
+  .nav__burger{display:block}
+  .menu.is-open .menu__link{transition-delay:calc(.16s + var(--i) * .07s)}
+  .films{grid-template-columns:1fr}
+    .foot__top{grid-template-columns:1fr;gap:2rem}
+  .hero{align-items:center;padding-top:calc(var(--nav-h) + 2rem);padding-bottom:7rem}
+  .hero__foot{font-size:.58rem}
+  .icard{min-height:150px}
+}
+@media (max-width:560px){
+  .int-grid{grid-template-columns:repeat(2,1fr)}
+  .scripts{grid-template-columns:1fr;gap:1.6rem}
+  .about__grid{grid-template-columns:1fr;gap:1.6rem}
+  .btn{padding:.95rem 1.4rem;font-size:.64rem;letter-spacing:.2em}
+  .hero__cta{gap:.7rem}
+  .hero__cta .btn{flex:1 1 100%;justify-content:center}
+  .cursor-light{display:none}
+  .detail__close{right:1rem;top:1rem}
+  }
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none}
+  .line>span{transform:none}
+  .grain{animation:none}
+}
+
+/* ============================================================
+   INTRODUCTION
+   ============================================================ */
+.intro-lede{font-family:var(--ff-display);font-size:clamp(1.25rem,2.6vw,2rem);line-height:1.45;color:#e9e2d8;margin:0 0 2.2rem;max-width:36ch}
+.intro-cols{columns:2;column-gap:clamp(2rem,5vw,4.5rem)}
+.intro-cols p{margin:0 0 1.35rem;color:#b3aca3;line-height:1.85;break-inside:avoid}
+.intro-cols p:last-child{margin-bottom:0}
+
+/* ============================================================
+   CREATE — statement block
+   ============================================================ */
+.stmt{border-top:1px solid var(--line);margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2.5rem,5vw,4rem);display:grid;grid-template-columns:.42fr 1fr;gap:clamp(2rem,5vw,4rem)}
+.stmt__list{list-style:none;margin:1.4rem 0;padding:0}
+.stmt__list li{font-family:var(--ff-display);font-size:clamp(1.05rem,1.9vw,1.4rem);line-height:1.55;color:#ddd6cc;padding-left:1.5rem;position:relative}
+.stmt__list li::before{content:"";position:absolute;left:0;top:.75em;width:8px;height:1px;background:var(--crimson)}
+.stmt p{color:#b3aca3;line-height:1.85;margin:0 0 1.3rem;max-width:60ch}
+.stmt p:last-child{margin-bottom:0}
+
+/* ============================================================
+   STORIES — editorial film features
+   ============================================================ */
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(1.6rem,4vw,4rem);align-items:start;padding-block:clamp(3rem,7vw,5.5rem);border-top:1px solid var(--line)}
+.story:first-of-type{border-top:0;padding-top:clamp(.5rem,2vw,1.5rem)}
+.story__frame{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:var(--char);border:1px solid var(--line);transform-style:preserve-3d;transform:perspective(1200px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .55s var(--ease),border-color .5s ease}
+.story__frame:hover{border-color:rgba(165,15,27,.4)}
+.story__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.5) contrast(1.1) brightness(.66);transform:scale(1.02);transition:transform 1.1s var(--ease),filter .8s ease}
+.story__frame:hover .story__img{transform:scale(1.07);filter:grayscale(.05) brightness(.88)}
+.story__shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,10,.9) 6%,rgba(8,8,10,.25) 55%,transparent 100%)}
+.story__ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:1.6rem;
+  background:radial-gradient(120% 110% at 66% 20%,rgba(165,15,27,.24),transparent 62%),repeating-linear-gradient(135deg,#121216 0 12px,#0e0e12 12px 24px)}
+.story__ph h4{font-family:var(--ff-display);font-size:clamp(1.1rem,2.6vw,1.8rem);margin:0;text-transform:uppercase;letter-spacing:.05em;opacity:.5;line-height:1.15}
+.story__ph p{font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.22em;color:#655f58;margin:.8rem 0 0}
+.story__play{position:absolute;left:50%;top:50%;z-index:3;transform:translate(-50%,-50%) scale(.85);width:70px;height:70px;border:1px solid var(--line-2);border-radius:50%;display:grid;place-items:center;opacity:0;background:rgba(8,8,10,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:opacity .5s ease,transform .6s var(--ease),background .4s ease,border-color .4s ease}
+.story__frame:hover .story__play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.story__frame:hover .story__play{background:var(--crimson);border-color:var(--crimson)}
+.story__badge{position:absolute;top:1rem;left:1rem;z-index:3;font-family:var(--ff-mono);font-size:.58rem;letter-spacing:.22em;padding:.4rem .7rem;background:rgba(8,8,10,.62);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.story__idx{font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.24em;color:var(--crimson);margin:0 0 .9rem}
+.story__ttl{font-family:var(--ff-display);font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1;margin:0 0 1rem;text-transform:uppercase;letter-spacing:-.005em}
+.story__tags{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;font-family:var(--ff-mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ash);padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.story__tags b{color:#c4bdb3;font-weight:400}
+.story__b{padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.story__lbl{font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.28em;color:var(--crimson);text-transform:uppercase;margin:0 0 .75rem}
+.story__log{font-family:var(--ff-display);font-style:italic;font-size:clamp(1.1rem,2.1vw,1.5rem);line-height:1.45;color:#e7e0d6;margin:0;max-width:44ch}
+.story__txt{color:#b3aca3;line-height:1.8;margin:0;max-width:60ch}
+.story__acts{display:flex;flex-wrap:wrap;gap:.8rem;padding-top:1.5rem}
+
+/* ============================================================
+   FEEDBACK FORM
+   ============================================================ */
+.fb{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.fb__panel{border:1px solid var(--line);background:linear-gradient(155deg,rgba(242,236,227,.05),rgba(242,236,227,.014));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:clamp(1.5rem,3.5vw,2.8rem)}
+.fb__grid{display:grid;grid-template-columns:1fr 1fr;gap:1.7rem}
+.fb__grid .field--full{grid-column:1/-1}
+.field select{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line-2);padding:.7rem 0;font-family:var(--ff-body);font-size:.98rem;font-weight:300;color:var(--bone);appearance:none;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ash) 50%),linear-gradient(135deg,var(--ash) 50%,transparent 50%);
+  background-position:calc(100% - 11px) 1.35rem,calc(100% - 6px) 1.35rem;background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+.field select:focus{outline:none;border-bottom-color:var(--crimson)}
+.field select option{background:var(--char);color:var(--bone)}
+.fb__done{text-align:center;padding:clamp(2.2rem,5vw,3.6rem) 1rem}
+.fb__done h4{font-family:var(--ff-display);font-size:clamp(1.4rem,3vw,2.1rem);margin:0 0 .8rem}
+.fb__done p{color:#a9a29a;margin:0 auto;max-width:34ch;line-height:1.7;font-size:.94rem}
+
+/* ============================================================
+   BEHIND THE STORIES
+   ============================================================ */
+.bts{display:grid;grid-template-columns:.78fr 1.22fr;gap:clamp(2rem,5vw,4.5rem);align-items:start}
+.bts__id{font-family:var(--ff-display);font-size:clamp(1.5rem,3.2vw,2.2rem);text-transform:uppercase;letter-spacing:.05em;margin:1.4rem 0 .5rem}
+.bts__role{font-family:var(--ff-mono);font-size:.63rem;letter-spacing:.3em;color:var(--crimson);margin:0}
+.bts__p{color:#b3aca3;line-height:1.85;margin:0 0 1.3rem;max-width:60ch}
+.bts__p--lead{font-family:var(--ff-display);font-size:clamp(1.15rem,2.2vw,1.5rem);line-height:1.5;color:#e7e0d6}
+.slots{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.6rem,1.2vw,1rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.slot{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--char);grid-column:span 2;aspect-ratio:4/3;transition:border-color .5s ease}
+.slot:hover{border-color:rgba(165,15,27,.42)}
+.slot--wide{grid-column:span 3}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) contrast(1.08) brightness(.8);transition:transform 1.1s var(--ease),filter .7s ease}
+.slot:hover img{transform:scale(1.05);filter:grayscale(.1) brightness(.95)}
+.slot__ph{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:1rem;background:repeating-linear-gradient(135deg,#121216 0 12px,#0f0f13 12px 24px)}
+.slot__ph::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 80% at 28% 18%,rgba(165,15,27,.15),transparent 66%)}
+.slot__ttl{position:relative;font-family:var(--ff-mono);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#b6afa6;margin:0}
+.slot__sub{position:relative;font-family:var(--ff-mono);font-size:.54rem;letter-spacing:.14em;color:#5c5750;margin:.3rem 0 0}
+
+@media (max-width:1080px){
+  .story{grid-template-columns:1fr;gap:2rem}
+  .stmt{grid-template-columns:1fr;gap:1.5rem}
+  .fb{grid-template-columns:1fr;gap:2.5rem}
+  .bts{grid-template-columns:1fr;gap:2.5rem}
+  .slots{grid-template-columns:repeat(4,1fr)}
+  .slot--wide{grid-column:span 2}
+}
+@media (max-width:640px){
+  .intro-cols{columns:1}
+  .arch{grid-template-columns:1fr}
+  .fb__grid{grid-template-columns:1fr}
+  .slots{grid-template-columns:repeat(2,1fr)}
+  .slot,.slot--wide{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor-light" id="cursorLight" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="top-cut" id="topCut" aria-hidden="true"></div>
+
+<!-- INTRO TITLE CARD -->
+<div class="intro" id="intro" role="presentation">
+  <div>
+    <p class="intro__fade">FADE IN:</p>
+    <p class="intro__name" data-site="name">LOHITH KARTHIKEYA</p>
+    <p class="intro__role">FILMMAKER &nbsp;•&nbsp; WRITER &nbsp;•&nbsp; DIRECTOR</p>
+  </div>
+  <div class="intro__bar"></div>
+  <button class="intro__skip" id="introSkip">SKIP INTRO</button>
+</div>
+
+<!-- NAVIGATION -->
+<header class="nav" id="nav">
+  <a href="#home" class="brand" aria-label="Back to top">
+    <span class="brand__dot"></span>
+    <span class="brand__mark" data-site="name">LOHITH KARTHIKEYA</span>
+  </a>
+  <nav class="nav__links" aria-label="Primary">
+    <a class="nav__link" href="#create">Create</a>
+    <a class="nav__link" href="#stories">Stories</a>
+    <a class="nav__link" href="#screenplays">Screenplays</a>
+    <a class="nav__link" href="#behind">Behind</a>
+    <a class="nav__link" href="#feedback">Feedback</a>
+    <a class="nav__link" href="#contact">Contact</a>
+  </nav>
+  <button class="nav__burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span>
+  </button>
+</header>
+
+<div class="menu" id="menu">
+  <p class="menu__slug">INT. THE MENU — NIGHT</p>
+  <a class="menu__link" style="--i:0" href="#home">Home</a>
+  <a class="menu__link" style="--i:1" href="#create">What I Create</a>
+  <a class="menu__link" style="--i:2" href="#stories">Stories</a>
+  <a class="menu__link" style="--i:3" href="#screenplays">Screenplays</a>
+  <a class="menu__link" style="--i:4" href="#behind">Behind the Stories</a>
+  <a class="menu__link" style="--i:5" href="#feedback">Feedback</a>
+  <a class="menu__link" style="--i:6" href="#contact">Contact</a>
+  <p class="menu__foot" data-site="email">hello@example.com</p>
+</div>
+
+<main>
+<!-- ══════════ HOME ══════════ -->
+<section class="hero" id="home">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="hero__inner">
+    <div class="wrap">
+      <p class="hero__eyebrow rv"><i></i>FILMMAKER &nbsp;•&nbsp; WRITER &nbsp;•&nbsp; DIRECTOR</p>
+      <h1 class="hero__title">
+        <span class="line" id="hl1"><span>I write stories.</span></span>
+        <span class="line" id="hl2"><span>I build worlds.</span></span>
+        <span class="line" id="hl3"><span>I turn them <em class="thin">into cinema.</em></span></span>
+      </h1>
+      <div class="hero__cta rv">
+        <a class="btn btn--solid magnetic" href="#stories"><span>Explore my films</span><span class="btn__arrow">→</span></a>
+        <a class="btn btn--ghost magnetic" href="#screenplays"><span>Read my screenplays</span><span class="btn__arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="hero__foot">
+    <div class="scrollcue"><span class="scrollcue__bar"></span><span>SCROLL</span></div>
+    <div id="tc">00:00:00:00</div>
+  </div>
+</section>
+
+<!-- ══════════ INTRODUCTION ══════════ -->
+<section class="sec sec--tight" id="introduction">
+  <div class="wrap">
+    <p class="slug rv">INT. <em>PROJECTION BOOTH</em> — CONTINUOUS</p>
+    <p class="intro-lede rv" id="introLede"></p>
+    <div class="intro-cols rv" id="introCols" style="transition-delay:.08s"></div>
+  </div>
+</section>
+
+<!-- ══════════ WHAT I LOVE TO CREATE ══════════ -->
+<section class="sec" id="create">
+  <div class="wrap">
+    <div class="int-head">
+      <div>
+        <p class="slug rv">INT. <em>THE WRITER'S ROOM</em> — CONTINUOUS</p>
+        <h2 class="h-lg rv">What I love<br>to create.</h2>
+      </div>
+      <p class="lede rv" style="transition-delay:.1s">Stories that make ordinary emotions feel cinematic.</p>
+    </div>
+    <div class="int-grid" id="interestGrid"></div>
+    <div class="stmt">
+      <p class="slug rv" style="margin:0">THE SHORT VERSION</p>
+      <div class="rv" style="transition-delay:.06s" id="statement"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ THE STORIES I BROUGHT TO LIFE ══════════ -->
+<section class="sec" id="stories">
+  <div class="wrap">
+    <div class="int-head">
+      <div>
+        <p class="slug rv">EXT. <em>THE SCREEN</em> — NIGHT</p>
+        <h2 class="h-lg rv">The stories I<br>brought to life.</h2>
+      </div>
+      <p class="lede rv" style="transition-delay:.1s">Written, directed and finished. Add a YouTube link to a film and its poster, player and watch link appear on the card.</p>
+    </div>
+    <div id="storyList"></div>
+  </div>
+</section>
+
+<!-- ══════════ SCREENPLAYS ══════════ -->
+<section class="sec" id="screenplays">
+  <div class="wrap">
+    <div class="int-head">
+      <div>
+        <p class="slug rv">INT. <em>DESK</em> — 3:00 A.M.</p>
+        <h2 class="h-lg rv">Screenplays.</h2>
+      </div>
+      <p class="lede rv" style="transition-delay:.1s">Stories that exist on paper before they exist on screen.</p>
+    </div>
+    <div class="scripts" id="scriptGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════ BEHIND THE STORIES ══════════ -->
+<section class="sec" id="behind">
+  <div class="wrap">
+    <p class="slug rv">INT. <em>BEHIND THE CAMERA</em> — DAY</p>
+    <h2 class="h-lg rv" style="margin-bottom:clamp(2.2rem,5vw,3.4rem)">Behind the stories.</h2>
+    <div class="bts">
+      <div class="rv">
+        <div class="portrait" id="portrait">
+          <div class="portrait__ph">
+            <div>
+              <p class="meta" style="margin:0 0 .6rem">PORTRAIT</p>
+              <p class="hint" style="letter-spacing:.14em">Drop your photo at<br><b>images/portrait.jpg</b></p>
+            </div>
+          </div>
+        </div>
+        <p class="bts__id" data-site="name">LOHITH KARTHIKEYA</p>
+        <p class="bts__role">WRITER &nbsp;•&nbsp; DIRECTOR &nbsp;•&nbsp; FILMMAKER</p>
+      </div>
+      <div>
+        <div class="rv" id="btsText"></div>
+        <div class="rv" style="margin-top:2.6rem">
+          <p class="story__lbl">Skills</p>
+          <ul class="skills" id="skillList"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="slots rv" id="btsSlots"></div>
+  </div>
+</section>
+
+<!-- ══════════ FEEDBACK ══════════ -->
+<section class="sec" id="feedback">
+  <div class="wrap">
+    <div class="fb">
+      <div>
+        <p class="slug rv">INT. <em>THEATRE</em> — AFTER THE CREDITS</p>
+        <h2 class="h-lg rv" style="margin-bottom:1.3rem">Feedback.</h2>
+        <p class="lede rv" style="transition-delay:.08s">Tell me what stayed with you.</p>
+        <p class="lede rv" style="transition-delay:.12s;margin-top:1.4rem;font-size:.95rem;color:#a9a29a">
+          If you've watched a film or read a script, I want the honest version — what worked, what didn't,
+          what you'd cut. Say as much or as little as you like.
+        </p>
+      </div>
+      <div class="fb__panel rv" style="transition-delay:.1s">
+        <form id="fbForm" novalidate>
+          <div class="fb__grid">
+            <div class="field">
+              <label for="fb-name">Name</label>
+              <input id="fb-name" name="name" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="fb-email">Email</label>
+              <input id="fb-email" name="email" type="email" placeholder="Optional" />
+            </div>
+            <div class="field field--full">
+              <label for="fb-project">Project / Film</label>
+              <select id="fb-project" name="project"></select>
+            </div>
+            <div class="field field--full">
+              <label for="fb-message">Feedback</label>
+              <textarea id="fb-message" name="message" rows="5" placeholder="What stayed with you?" required></textarea>
+            </div>
+            <div class="field--full">
+              <button class="btn btn--solid magnetic" type="submit"><span>Send feedback</span><span class="btn__arrow">→</span></button>
+              <p class="form__note" id="fbNote" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="sec contact" id="contact">
+  <div class="wrap">
+    <div class="contact__grid">
+      <div>
+        <p class="slug rv">EXT. <em>ANYWHERE</em> — DAY</p>
+        <h2 class="h-xl rv" style="margin-bottom:1.5rem">Let's create<br>something.</h2>
+        <p class="lede rv" style="transition-delay:.08s">If you have a story, an idea, or a world waiting to be explored — let's talk.</p>
+        <div class="links rv" id="linkList" style="transition-delay:.14s"></div>
+      </div>
+      <form class="form rv" id="contactForm" style="transition-delay:.1s" novalidate>
+        <div class="field">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" placeholder="Who's writing?" required />
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" placeholder="you@email.com" required />
+        </div>
+        <div class="field">
+          <label for="cf-subject">Subject</label>
+          <input id="cf-subject" name="subject" type="text" placeholder="A film, a script, an idea" required />
+        </div>
+        <div class="field">
+          <label for="cf-message">Message</label>
+          <textarea id="cf-message" name="message" rows="4" placeholder="Tell me the story." required></textarea>
+        </div>
+        <div>
+          <button class="btn btn--solid magnetic" type="submit"><span>Send message</span><span class="btn__arrow">→</span></button>
+        </div>
+        <p class="form__note" id="formNote" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="perf" aria-hidden="true" style="margin-bottom:clamp(2rem,4vw,3rem)"></div>
+    <div class="foot__top">
+      <div>
+        <p class="foot__name" data-site="name">LOHITH KARTHIKEYA</p>
+        <p class="foot__role">FILMMAKER &nbsp;•&nbsp; WRITER &nbsp;•&nbsp; DIRECTOR</p>
+      </div>
+      <nav class="foot__nav" aria-label="Footer">
+        <a href="#stories">Stories</a>
+        <a href="#screenplays">Screenplays</a>
+        <a href="#behind">Behind the Stories</a>
+        <a href="#feedback">Feedback</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="foot__bot">
+      <span>FADE OUT.</span>
+      <div class="socials" id="socialRow"></div>
+      <span>&copy; <span id="year"></span> LOHITH KARTHIKEYA</span>
+    </div>
+  </div>
+</footer>
+
+<article class="detail" id="detail" aria-hidden="true" aria-label="Screenplay detail">
+  <button class="detail__close" id="detailClose">← BACK TO SCREENPLAYS</button>
+  <div class="detail__in" id="detailBody"></div>
+</article>
+
+<div class="lb" id="lightbox" aria-hidden="true">
+  <button class="lb__x" id="lbClose">CLOSE ✕</button>
+  <div class="lb__box" id="lbBox"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   ✎  YOUR PORTFOLIO CONTENT — everything you edit lives in this block.
+
+   FILE LAYOUT (keep these folders beside index.html):
+
+     index.html
+     screenplays/  rakshasa.pdf, ekta-rani-okade-raju.pdf, mana-katha.pdf …
+     images/       portrait.jpg
+     images/bts/   on-set.jpg, writing.jpg, directing.jpg …
+     images/posters/  two-second-chance.jpg …
+
+   Then reference them with plain relative paths, e.g. "screenplays/rakshasa.pdf".
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const SITE = {
+  name: "LOHITH KARTHIKEYA",
+  role: "FILMMAKER • WRITER • DIRECTOR",
+  email: "lohithkarthikeya90@gmail.com",              // ← your email
+  portrait: "images/portrait.jpeg",
+
+  introLede: "I'm Lohith Karthikeya, a filmmaker, writer and director drawn to stories that begin with something human — a relationship, a friendship, a family, a feeling, a mistake, or simply two people crossing paths — and slowly grow into something larger.",
+  intro: [
+    "I love writing characters who feel young, flawed and real, and placing them inside worlds that audiences can recognize: college corridors, friendships, families, first love, awkward conversations, dreams, failures and the choices that change people.",
+    "My stories move across romance, comedy, drama, mystery and more intense conflicts, but the emotion always comes first. I enjoy finding cinematic meaning in ordinary moments and building stories where humour and emotion can exist together.",
+    "For me, filmmaking is about taking something that exists only in my head and giving it a world, a voice, characters and finally a screen."
+  ],
+
+  bts: [
+    "Every story starts somewhere — usually as a thought, a scene, a character or a question that refuses to leave.",
+    "The interesting part begins when that idea has to leave the page.",
+    "Writing becomes rewriting. Characters become performances. Locations become worlds. A simple scene becomes something that has to be shot, edited, heard and finally felt.",
+    "That process — turning something imaginary into something real — is what keeps me coming back to filmmaking."
+  ],
+
+  skills: ["Screenwriting","Directing","Story development","Character writing",
+           "Visual storytelling","Dialogue","Film concept development","Short-form filmmaking"],
+
+  socials: {
+    youtube:  "https://youtube.com/@kaamchorproductions",     // ← TODO: confirm this is your exact channel URL/handle
+    instagram:"https://instagram.com/alsoknownas_lohith",
+    phone:    "+91 72070 70367",
+    email:    "lohithkarthikeya90@gmail.com"
+  }
+};
+
+/* ── WHAT I LOVE TO CREATE ───────────────────────────────────────────────── */
+const INTERESTS = [
+  { name:"Character-driven stories", note:"I love characters who are imperfect, confused, funny, stubborn or vulnerable — people who don't always know what they want until life forces them to understand it." },
+  { name:"Love & relationships",     note:"A lot of my writing comes back to relationships — love that is spoken, love that is hidden, love that is misunderstood, and the choices people make because of it." },
+  { name:"Youth & coming-of-age",    note:"I enjoy creating worlds around college life, friendship, ambition, first love, awkwardness, dreams and the chaos of figuring out who you are." },
+  { name:"Family & emotional conflict", note:"Family relationships often become the emotional foundation of my stories — especially the gap between what people want for each other and what they actually understand about each other." },
+  { name:"Humour with emotion",      note:"I don't want comedy and emotion to exist separately. I like situations that can make an audience laugh and then suddenly reveal something emotionally honest underneath." },
+  { name:"Cinematic storytelling",   note:"I like using recurring objects, locations, visual motifs and small moments to carry emotion — a train journey, a tree, a letter, a college corridor, a rose, rain, a notebook, a song or even an ordinary conversation." },
+  { name:"Genre experimentation",    note:"I don't want to tell the same kind of story every time. The projects I've written move through romance, comedy, drama, mystery and conflict depending on what the characters and story demand." }
+];
+
+const STATEMENT = {
+  open:"I love stories that begin with people.",
+  lines:[
+    "A friendship that changes.",
+    "A love that isn't spoken.",
+    "A family that doesn't understand each other.",
+    "A mistake that can't be taken back.",
+    "A dream that someone refuses to give up on."
+  ],
+  close:[
+    "I like taking those simple human situations and pushing them into cinematic worlds — sometimes funny, sometimes romantic, sometimes painful, sometimes chaotic.",
+    "My stories don't need to belong to one genre. What connects them is the characters: what they want, what they hide, what they lose, and what they become because of it."
+  ]
+};
+
+/* ── THE STORIES I BROUGHT TO LIFE ───────────────────────────────────────── */
+const FILMS = [
+  {
+    title:"Two Second Chance",
+    format:"Short Film",
+    role:"Writer • Director",
+    genre:"Emotional Drama",
+    youtubeUrl:"https://youtu.be/ThanpuzNAcI?si=VPv6VpaPQlwSlfqL",                 // ← paste the YouTube link; poster + player build themselves
+    poster:"",                     // optional override, e.g. "images/two-second-chance.jpg"
+    logline:"A son who has spent years hating his father is forced to confront the truth behind their broken relationship and the mistakes he made while believing he understood him.",
+    synopsis:"Two Second Chance is a story about a son and his father, and the distance created when love is buried beneath misunderstanding and resentment. The son grows up believing his father is the reason for his pain, never knowing the complete truth behind his choices. When that truth finally comes to light, he is forced to confront not only his father but also his own mistakes — and gets a second chance to make things right.",
+    note:"A story about regret, understanding and the possibility of repairing something after believing it was already too broken to fix."
+  },
+  {
+    title:"Ardhamainda Arjuna",
+    format:"Short Film",
+    role:"Writer • Director",
+    genre:"Romantic Comedy / Coming-of-Age",
+    youtubeUrl:"https://youtu.be/H7ls-Pd_zWg?si=x8OD7F8T6FMoojiM",
+    poster:"",
+    logline:"An aspiring filmmaker searching for the girl he once met on a train unknowingly casts her into his short film, only to realize that the love story he has been searching for has been standing in front of his camera all along.",
+    synopsis:"Arjun is a young engineering student who dreams of making films despite his father's resistance to his passion. After meeting a mysterious girl named Sarah on a train and losing contact with her, he holds onto the memory of that brief encounter. While making a short film with his friend Ravi, he meets Syra, a talented girl who joins his project and gradually develops feelings for him. Arjun rejects her because he still believes he is searching for the girl from the train. As the film approaches its deadline, life and filmmaking collide, and Arjun finally realizes that Syra is actually Sarah — the girl he has been looking for all along. Their fictional scenes become real when Arjun finally admits what he feels.",
+    note:"At its heart, Ardhamainda Arjuna is about filmmaking, first love, missed connections and the strange way life can make fiction reveal the truth. The film also carries a personal filmmaker-versus-family conflict through Arjun's struggle to prove that cinema is not just a hobby but his passion."
+  }
+];
+
+/* ── SCREENPLAYS ─────────────────────────────────────────────────────────── */
+const SCREENPLAYS = [
+  {
+    title:"Ekta Rani – Okade Raju",
+    genre:"Romantic Drama / College Romance",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/ekta-rani-okade-raju.png", pdfUrl:"screenplays/ekta-rani-okade-raju.pdf", youtubeUrl:"",
+    logline:"A college student silently loves a girl who loves someone else, but when friendship, sacrifice and a mysterious letter force him to confront what love really means, the story takes an unexpected turn.",
+    synopsis:"Harsha is a college student who quietly falls for Varsha while watching her from a distance. Varsha, however, is in love with Satya, a sincere and reserved student she has known for years. When Harsha realizes that Varsha has feelings for Satya, he chooses friendship over his own desire and steps aside, even helping the two of them come together. Later, after Satya's relationship with Varsha falls apart, Harsha discovers a mysterious letter hidden beneath the tree that has appeared throughout the story. The letter reveals the emotional history behind Varsha, Satya and Harsha's connection, leading to a final realization about sacrifice, letting go and the kind of love that can quietly remain.",
+    note:"The screenplay uses the recurring tree, falling leaves and letters as emotional motifs. What begins as an ordinary college love story gradually becomes a story about unspoken feelings, sacrifice and the idea that sometimes letting go can itself be an expression of love.\n\nThe screenplay specifically returns to the same tree and the hidden letter as the story's emotional mystery unfolds."
+  },
+  {
+    title:"Mana Katha",
+    genre:"College Romantic Comedy / Coming-of-Age",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/mana-katha.png", pdfUrl:"screenplays/mana-katha.pdf", youtubeUrl:"",
+    logline:"A socially awkward engineering student falls into a complicated love story with Rukmini while college friendships, family expectations, misunderstandings and his own chaotic personality keep turning a simple romance into anything but simple.",
+    synopsis:"Krishna is an engineering student navigating college life, friendships, studies and a growing attraction towards Rukmini. What begins through awkward conversations and everyday college encounters gradually develops into a relationship complicated by other people, family expectations, misunderstandings and Krishna's own impulsive nature. His friends, his father and the chaotic world around him continually interfere with his attempts to understand love. As the story grows bigger, Krishna has to move beyond simply wanting Rukmini and actually fight for the life they want together.",
+    note:"Mana Katha is intentionally youthful and energetic. It mixes romance with college humour, friendship, family comedy and larger-than-life situations while keeping Krishna and Rukmini at the emotional centre.\n\nThe screenplay moves from ordinary college conversations and awkward calls to much bigger romantic situations, including Krishna's eventual attempt to reach Rukmini and choose their relationship despite the obstacles around them."
+  },
+  {
+    title:"Rakshasa",
+    genre:"Romantic Drama / Action Drama",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/rakshasa.png", pdfUrl:"screenplays/rakshasa.pdf", youtubeUrl:"",
+    logline:"When a carefree college student falls in love with Aarti and stands between her and a powerful, entitled rival, his love, friendship and sense of right and wrong are pushed into a dangerous confrontation.",
+    synopsis:"Dinesh is a privileged but immature college student whose life changes when Aarti unexpectedly shares her food with him and becomes the person he calls his \u201Cdevatha.\u201D Their relationship grows through everyday college moments, friendship and affection. But Aarti is also being pursued by Varun, a powerful student who uses his family's influence to intimidate everyone around him. When Dinesh stands up for Aarti, their conflict escalates. Varun eventually manipulates the system to frame Dinesh, separates him from Aarti and turns her family against him. What begins as a college love story becomes a confrontation between Dinesh's loyalty to Aarti and Varun's abuse of power.",
+    note:"The screenplay deliberately uses the Ramayana as a recurring thematic parallel, framing Dinesh, Aarti and Varun through ideas of love, protection, power and dharma. The romance is established through small college moments before the conflict takes over the story."
+  },
+  {
+    title:"Dr Crow",
+    genre:"Period Thriller / Mystery",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/dr-crow.png", pdfUrl:"screenplays/dr-crow.pdf", youtubeUrl:"",
+    logline:"A Plague Story — a physician is drawn into an ancient outbreak where the cure demands a price no one is willing to name.",
+    synopsis:"",
+    note:""
+  },
+  {
+    title:"Veeran",
+    genre:"Friendship Drama / Unspoken Romance",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/veeran.png", pdfUrl:"screenplays/veeran.pdf", youtubeUrl:"",
+    logline:"Some battles are fought in silence, and some loves never find the courage to speak — a story of friendship and a love that never spoke.",
+    synopsis:"",
+    note:""
+  },
+  {
+    title:"Imposter",
+    genre:"Mystery / Thriller",
+    format:"Screenplay", year:"", status:"Written",
+    cover:"images/posters/imposter.png", pdfUrl:"screenplays/imposter.pdf", youtubeUrl:"",
+    logline:"Not every stranger is new — a story behind the masks people wear.",
+    synopsis:"",
+    note:""
+  }
+];
+
+
+/* ── BEHIND THE STORIES — image slots ────────────────────────────────────── */
+const BTS_SLOTS = [];
+
+/* Where feedback goes once you connect a backend (Formspree, Getform, Google
+   Forms, your own API). Leave empty and the form runs as a front-end prototype. */
+const FEEDBACK_ENDPOINT = "https://formspree.io/f/xaewqzdp";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   ↑ END OF CONTENT. The build below is generic — you shouldn't need to edit it.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const $  = (s,c) => (c||document).querySelector(s);
+const $$ = (s,c) => Array.from((c||document).querySelectorAll(s));
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const MOBILE  = window.matchMedia("(max-width: 820px)").matches;
+
+function ytId(url){
+  if(!url) return "";
+  const m = String(url).match(/(?:youtu\.be\/|v=|\/embed\/|\/shorts\/|\/live\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : (/^[A-Za-z0-9_-]{11}$/.test(String(url).trim()) ? String(url).trim() : "");
+}
+const ytThumb = id => `https://img.youtube.com/vi/${id}/maxresdefault.jpg`;
+const ytEmbed = id => `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+const ytWatch = id => `https://www.youtube.com/watch?v=${id}`;
+
+/* ── SITE TEXT ───────────────────────────────────────────────────────────── */
+$$("[data-site]").forEach(el=>{ const v = SITE[el.dataset.site]; if(typeof v === "string" && v) el.textContent = v; });
+document.title = `${SITE.name} — Filmmaker, Writer, Director`;
+$("#year").textContent = new Date().getFullYear();
+$("#introLede").textContent = SITE.introLede;
+$("#introCols").innerHTML = SITE.intro.map(p=>`<p>${esc(p)}</p>`).join("");
+$("#btsText").innerHTML = SITE.bts.map((p,i)=>`<p class="bts__p${i===0?" bts__p--lead":""}">${esc(p)}</p>`).join("");
+$("#skillList").innerHTML = SITE.skills.map(s=>`<li>${esc(s)}</li>`).join("");
+if(SITE.portrait) $("#portrait").innerHTML = `<img src="${esc(SITE.portrait)}" alt="${esc(SITE.name)}" />`;
+
+$("#statement").innerHTML =
+  `<p class="story__log" style="margin-bottom:1.2rem">${esc(STATEMENT.open)}</p>
+   <ul class="stmt__list">${STATEMENT.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>
+   ${STATEMENT.close.map(p=>`<p>${esc(p)}</p>`).join("")}`;
+
+/* ── ICONS + LINKS ───────────────────────────────────────────────────────── */
+const ICONS = {
+  youtube:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9.2l5 2.8-5 2.8z" fill="currentColor" stroke="none"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4.5 3.5h4l1.6 4.4-2.2 1.8a13.6 13.6 0 0 0 6.4 6.4l1.8-2.2 4.4 1.6v4a1.5 1.5 0 0 1-1.6 1.5C10.9 20.4 3.6 13.1 3 5.1A1.5 1.5 0 0 1 4.5 3.5z"/></svg>',
+  email:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>'
+};
+const socialHref = (k,v) => k==="email" ? (/^mailto:/.test(v)?v:`mailto:${v}`) : k==="phone" ? (/^tel:/.test(v)?v:`tel:${v.replace(/\s+/g,"")}`) : v;
+const socialExternal = k => k!=="email" && k!=="phone";
+$("#socialRow").innerHTML = Object.entries(SITE.socials).map(([k,v])=>
+  `<a href="${esc(socialHref(k,v))}"${socialExternal(k)?' target="_blank" rel="noopener"':""} aria-label="${k}">${ICONS[k]||""}</a>`).join("");
+$("#linkList").innerHTML = Object.entries(SITE.socials).map(([k,v])=>{
+  const label = k==="email" ? "Email" : k==="phone" ? "Phone" : k.charAt(0).toUpperCase()+k.slice(1);
+  const shown = k==="email" ? v.replace(/^mailto:/,"") : k==="phone" ? v : String(v).replace(/^https?:\/\/(www\.)?/,"");
+  return `<a class="link" href="${esc(socialHref(k,v))}"${socialExternal(k)?' target="_blank" rel="noopener"':""}>
+    <span>${ICONS[k]||""}${esc(label)}</span><i>${esc(shown)} →</i></a>`;
+}).join("");
+
+/* ── INTEREST CARDS ──────────────────────────────────────────────────────── */
+$("#interestGrid").innerHTML = INTERESTS.map((it,i)=>`
+  <article class="icard rv tilt" style="transition-delay:${(i%5)*.05}s">
+    <span class="icard__no">${String(i+1).padStart(2,"0")}</span>
+    <div>
+      <h3 class="icard__name">${esc(it.name)}</h3>
+      <p class="icard__note">${esc(it.note)}</p>
+    </div>
+  </article>`).join("");
+
+/* ── STORY (FILM) CARDS ──────────────────────────────────────────────────── */
+function storyVisual(f,i){
+  const id = ytId(f.youtubeUrl);
+  const img = f.poster || (id ? ytThumb(id) : "");
+  const inner = img
+    ? `<img class="story__img" src="${esc(img)}" alt="${esc(f.title)}" loading="lazy"${id?` onerror="this.onerror=null;this.src='https://img.youtube.com/vi/${id}/hqdefault.jpg'"`:""} />
+       <div class="story__shade"></div>`
+    : `<div class="story__ph"><div><h4>${esc(f.title)}</h4><p>ADD A YOUTUBE LINK OR A POSTER</p></div></div>`;
+  const play = id ? `<span class="story__play"><svg width="16" height="18" viewBox="0 0 17 19" fill="currentColor"><path d="M0 0l17 9.5L0 19z"/></svg></span>` : "";
+  const tag  = `<span class="story__badge">${esc(f.format)}</span>`;
+  return id
+    ? `<a class="story__frame tilt" href="${ytWatch(id)}" target="_blank" rel="noopener" aria-label="Watch ${esc(f.title)} on YouTube">${inner}${tag}${play}</a>`
+    : `<div class="story__frame">${inner}${tag}</div>`;
+}
+function storyCard(f,i){
+  const id = ytId(f.youtubeUrl);
+  return `
+  <article class="story rv" data-film="${i}">
+    <div>
+      ${storyVisual(f,i)}
+      <div class="yt-add">
+        <label for="yt-${i}">${id?"Replace the YouTube link":"YouTube link for this film"}</label>
+        <div class="yt-add__row">
+          <input class="fld" id="yt-${i}" type="url" inputmode="url" placeholder="https://youtu.be/…" />
+          <button class="btn btn--sm btn--ghost" data-ytgo="${i}"><span>Load</span></button>
+        </div>
+        <p class="hint">Shows the poster and player straight away. To keep it, paste the link into
+          <b>FILMS[${i}].youtubeUrl</b>.</p>
+      </div>
+    </div>
+    <div>
+      <p class="story__idx">FILM ${String(i+1).padStart(2,"0")}</p>
+      <h3 class="story__ttl">${esc(f.title)}</h3>
+      <div class="story__tags">
+        <span><b>${esc(f.genre)}</b></span><span>${esc(f.format)}</span><span>Role: <b>${esc(f.role)}</b></span>
+      </div>
+      <div class="story__b"><p class="story__lbl">Logline</p><p class="story__log">${esc(f.logline)}</p></div>
+      <div class="story__b"><p class="story__lbl">Synopsis</p><p class="story__txt">${esc(f.synopsis)}</p></div>
+      <div class="story__b" style="border-bottom:0"><p class="story__lbl">Story note</p><p class="story__txt">${esc(f.note)}</p></div>
+      ${id?`<div class="story__acts">
+        <a class="btn btn--solid magnetic" href="${ytWatch(id)}" target="_blank" rel="noopener"><span>Watch film</span><span class="btn__arrow">→</span></a>
+        <button class="btn btn--ghost" data-watch="${esc(id)}"><span>Play here</span></button>
+      </div>`:""}
+    </div>
+  </article>`;
+}
+function renderFilms(){
+  $("#storyList").innerHTML = FILMS.map(storyCard).join("");
+  if(window.wireCards) window.wireCards($("#storyList"));
+}
+renderFilms();
+
+/* ── SCREENPLAY CARDS ────────────────────────────────────────────────────── */
+function scriptCard(s,i){
+  const face = s.cover
+    ? `<div class="script__page script__page--photo" style="padding:0"><img src="${esc(s.cover)}" alt="${esc(s.title)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" /></div>`
+    : `<div class="script__page">
+        ${s.status?`<span class="script__badge">${esc(s.status)}</span>`:""}
+        <h3 class="script__ttl">${esc(s.title)}</h3>
+        <span class="script__hr"></span>
+        <p class="script__by">written by</p>
+        <p class="script__name">${esc(SITE.name)}</p>
+        <div class="script__stat">
+          <span>${esc((s.genre||"").split("/")[0].trim())}</span>
+          <span>${esc(s.format||"Screenplay")}${s.year?" · "+esc(s.year):""}</span>
+        </div>
+      </div>`;
+  return `
+  <article class="script rv tilt" data-script="${i}" tabindex="0" role="button"
+           aria-label="Open ${esc(s.title)}" style="transition-delay:${(i%3)*.06}s">
+    <div class="script__stack${s.cover?" script__stack--photo":""}">${face}</div>
+    <div class="script__foot">
+      <p class="meta" style="margin:0 0 .5rem">${esc(s.genre)}</p>
+      <p class="script__logl">${esc(s.logline)}</p>
+      <span class="script__open"><i></i>Read more</span>
+    </div>
+  </article>`;
+}
+$("#scriptGrid").innerHTML = SCREENPLAYS.map(scriptCard).join("");
+
+/* ── BTS SLOTS ───────────────────────────────────────────────────────────── */
+$("#btsSlots").innerHTML = BTS_SLOTS.map(s=>`
+  <figure class="slot${s.wide?" slot--wide":""}">
+    ${s.src ? `<img src="${esc(s.src)}" alt="${esc(s.label)}" loading="lazy" />`
+            : `<figcaption class="slot__ph"><p class="slot__ttl">${esc(s.label)}</p><p class="slot__sub">${esc(s.sub)}</p></figcaption>`}
+  </figure>`).join("");
+
+/* ── FEEDBACK PROJECT LIST ───────────────────────────────────────────────── */
+$("#fb-project").innerHTML =
+  `<option value="">Choose a project</option>` +
+  FILMS.map(f=>`<option>${esc(f.title)}</option>`).join("") +
+  SCREENPLAYS.filter(s=>!FILMS.some(f=>f.title===s.title)).map(s=>`<option>${esc(s.title)}</option>`).join("") +
+  `<option>The portfolio overall</option><option>Something else</option>`;
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   INTERACTION LAYER
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+const revealIO = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target); } });
+},{ rootMargin:"0px 0px -12% 0px", threshold:.1 });
+function observeReveals(root){ $$(".rv:not(.in)",root||document).forEach(el=>revealIO.observe(el)); }
+observeReveals();
+
+/* ── INTRO → HERO ────────────────────────────────────────────────────────── */
+const intro = $("#intro");
+function playHero(){
+  ["#hl1","#hl2","#hl3"].forEach((sel,i)=>setTimeout(()=>$(sel).classList.add("in"), 120 + i*120));
+  setTimeout(()=>$$(".hero .rv").forEach((el,i)=>setTimeout(()=>el.classList.add("in"), i*110)), 420);
+}
+function endIntro(){
+  if(!intro || intro.classList.contains("gone")) return;
+  intro.classList.add("gone");
+  setTimeout(()=>intro.remove(), 1100);
+  playHero();
+}
+if(REDUCED){ intro.remove(); $$(".hero .rv, .line").forEach(el=>el.classList.add("in")); }
+else{
+  setTimeout(endIntro, 2300);
+  $("#introSkip").addEventListener("click", endIntro);
+  intro.addEventListener("click", endIntro);
+  window.addEventListener("keydown", e=>{ if(e.key==="Escape"||e.key===" ") endIntro(); }, {once:true});
+}
+
+/* ── NAV, SPY, PROGRESS ──────────────────────────────────────────────────── */
+const nav = $("#nav"), progress = $("#progress"), topCut = $("#topCut");
+const spySections = ["home","create","stories","screenplays","behind","feedback","contact"]
+  .map(id=>({id, el:document.getElementById(id)})).filter(s=>s.el);
+let ticking = false;
+
+/* cut-to-black: arms once the page has scrolled away from the top, fires
+   (hard cut, then dissolve) the moment it lands back at the very top. */
+let topCutArmed = false;
+function handleTopCut(y){
+  if(REDUCED || !topCut) return;
+  if(y > 40){ topCutArmed = true; return; }
+  if(y <= 2 && topCutArmed){
+    topCutArmed = false;
+    topCut.classList.add("is-cutting");
+    void topCut.offsetWidth;
+    requestAnimationFrame(()=>topCut.classList.remove("is-cutting"));
+  }
+}
+
+function onScroll(){
+  const y = window.scrollY;
+  nav.classList.toggle("is-stuck", y > 60);
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progress.style.transform = `scaleX(${max>0 ? Math.min(y/max,1) : 0})`;
+  let active = spySections[0].id;
+  spySections.forEach(s=>{ if(y >= s.el.offsetTop - window.innerHeight*0.42) active = s.id; });
+  $$(".nav__link").forEach(a=>a.classList.toggle("is-active", a.getAttribute("href") === "#"+active));
+  handleTopCut(y);
+  ticking = false;
+}
+window.addEventListener("scroll", ()=>{ if(!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive:true});
+onScroll();
+
+/* ── MOBILE MENU ─────────────────────────────────────────────────────────── */
+const burger = $("#burger"), menu = $("#menu");
+function setMenu(open){
+  burger.classList.toggle("is-open", open);
+  menu.classList.toggle("is-open", open);
+  burger.setAttribute("aria-expanded", String(open));
+  burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  document.body.classList.toggle("is-locked", open);
+}
+burger.addEventListener("click", ()=>setMenu(!menu.classList.contains("is-open")));
+$$(".menu__link").forEach(a=>a.addEventListener("click", ()=>setMenu(false)));
+
+/* ── CURSOR LIGHT ────────────────────────────────────────────────────────── */
+const cl = $("#cursorLight");
+if(!MOBILE && !REDUCED){
+  let cx=0, cy=0, tx=0, ty=0;
+  window.addEventListener("pointermove", e=>{ tx=e.clientX; ty=e.clientY; cl.style.opacity=1; }, {passive:true});
+  (function follow(){ cx += (tx-cx)*.09; cy += (ty-cy)*.09;
+    cl.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(follow); })();
+}
+
+/* ── MAGNETIC BUTTONS + CARD TILT ────────────────────────────────────────── */
+function magnetise(root){
+  if(MOBILE || REDUCED) return;
+  $$(".magnetic", root||document).forEach(el=>{
+    if(el.dataset.mag) return; el.dataset.mag = "1";
+    el.addEventListener("pointermove", e=>{
+      const r = el.getBoundingClientRect();
+      el.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`;
+    });
+    el.addEventListener("pointerleave", ()=>{ el.style.transform = ""; });
+  });
+}
+magnetise();
+window.wireCards = function(root){
+  observeReveals(root); magnetise(root);
+  if(MOBILE || REDUCED) return;
+  $$(".tilt", root||document).forEach(card=>{
+    if(card.dataset.tilt) return; card.dataset.tilt = "1";
+    card.addEventListener("pointermove", e=>{
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
+      card.style.setProperty("--ry", `${(px-.5)*7}deg`);
+      card.style.setProperty("--rx", `${(.5-py)*7}deg`);
+      card.style.setProperty("--mx", `${px*100}%`);
+      card.style.setProperty("--my", `${py*100}%`);
+    });
+    card.addEventListener("pointerleave", ()=>{
+      card.style.setProperty("--ry","0deg"); card.style.setProperty("--rx","0deg");
+    });
+  });
+};
+wireCards(document);
+
+/* ── VIDEO LIGHTBOX ──────────────────────────────────────────────────────── */
+const lb = $("#lightbox"), lbBox = $("#lbBox");
+function openVideo(id){
+  lbBox.innerHTML = `<iframe src="${ytEmbed(id)}" title="Film player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  lb.classList.add("is-open"); lb.setAttribute("aria-hidden","false"); document.body.classList.add("is-locked");
+}
+function closeVideo(){
+  lb.classList.remove("is-open"); lb.setAttribute("aria-hidden","true"); document.body.classList.remove("is-locked");
+  setTimeout(()=>{ lbBox.innerHTML = ""; }, 420);
+}
+$("#lbClose").addEventListener("click", closeVideo);
+lb.addEventListener("click", e=>{ if(e.target === lb) closeVideo(); });
+
+/* ── SCREENPLAY DETAIL ───────────────────────────────────────────────────── */
+const detail = $("#detail"), detailBody = $("#detailBody");
+function openScript(i){
+  const s = SCREENPLAYS[i], id = ytId(s.youtubeUrl);
+  const meta = [s.genre, s.format, s.year].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")
+             + (s.status?`<span class="accent">${esc(s.status)}</span>`:"");
+  const pdf = s.pdfUrl
+    ? `<div class="detail__acts" style="padding-top:0">
+         <a class="btn btn--solid magnetic" href="${esc(s.pdfUrl)}" target="_blank" rel="noopener"><span>Read screenplay</span><span class="btn__arrow">→</span></a>
+         <button class="btn btn--ghost" data-pdftoggle="${esc(s.pdfUrl)}"><span>Read it here</span></button>
+       </div><div id="pdfSlot"></div>`
+    : `<div class="pdfbox">
+         <p class="meta" style="margin:0 0 .6rem">Screenplay PDF</p>
+         <p class="hint" style="font-size:.72rem;letter-spacing:.06em">Save the file as
+           <b>screenplays/${esc(s.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""))}.pdf</b>
+           beside index.html, then set <b>SCREENPLAYS[${i}].pdfUrl</b> to that path.</p>
+       </div>`;
+  detailBody.innerHTML = `
+    <p class="slug"><em>FADE IN:</em></p>
+    <h2 class="detail__ttl">${esc(s.title)}</h2>
+    <div class="detail__meta">${meta}</div>
+    <div class="detail__block"><p class="detail__label">Logline</p><p class="detail__logline">${esc(s.logline)}</p></div>
+    ${s.synopsis?`<div class="detail__block"><p class="detail__label">Synopsis</p><p class="detail__text">${esc(s.synopsis)}</p></div>`:""}
+    ${s.note?`<div class="detail__block"><p class="detail__label">Creative note</p><p class="detail__text">${esc(s.note)}</p></div>`:""}
+    <div class="detail__block" style="border-bottom:0">
+      <p class="detail__label">Screenplay</p>${pdf}
+      ${id?`<div class="detail__acts"><button class="btn btn--ghost magnetic" data-watch="${esc(id)}"><span>Watch related film</span><span class="btn__arrow">→</span></button></div>`:""}
+    </div>`;
+  detail.classList.add("is-open"); detail.setAttribute("aria-hidden","false");
+  document.body.classList.add("is-locked"); detail.scrollTop = 0;
+  magnetise(detail); $("#detailClose").focus({preventScroll:true});
+}
+function closeScript(){
+  detail.classList.remove("is-open"); detail.setAttribute("aria-hidden","true");
+  document.body.classList.remove("is-locked");
+  setTimeout(()=>{ detailBody.innerHTML = ""; }, 850);
+}
+$("#detailClose").addEventListener("click", closeScript);
+
+/* ── DELEGATED CLICKS ────────────────────────────────────────────────────── */
+document.addEventListener("click", e=>{
+  const watch = e.target.closest("[data-watch]");
+  if(watch){ e.preventDefault(); openVideo(watch.dataset.watch); return; }
+
+  const script = e.target.closest("[data-script]");
+  if(script){ openScript(+script.dataset.script); return; }
+
+  const ytgo = e.target.closest("[data-ytgo]");
+  if(ytgo){
+    const i = +ytgo.dataset.ytgo, input = $(`#yt-${i}`), id = ytId(input.value);
+    if(!id){ input.value=""; input.placeholder = "No video ID in that link — try a youtu.be or watch?v= URL"; return; }
+    FILMS[i].youtubeUrl = ytWatch(id);
+    renderFilms();
+    const card = document.querySelector(`[data-film="${i}"]`);
+    if(card && card.scrollIntoView) card.scrollIntoView({behavior:REDUCED?"auto":"smooth", block:"center"});
+    return;
+  }
+
+  const toggle = e.target.closest("[data-pdftoggle]");
+  if(toggle){
+    const slot = $("#pdfSlot");
+    if(slot.innerHTML){ slot.innerHTML=""; toggle.querySelector("span").textContent = "Read it here"; }
+    else{
+      slot.innerHTML = `<iframe class="pdfview" src="${esc(toggle.dataset.pdftoggle)}" title="Screenplay PDF"></iframe>`;
+      toggle.querySelector("span").textContent = "Hide the pages";
+    }
+    return;
+  }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key === "Escape"){
+    if(lb.classList.contains("is-open")) closeVideo();
+    else if(detail.classList.contains("is-open")) closeScript();
+    else if(menu.classList.contains("is-open")) setMenu(false);
+  }
+  if((e.key === "Enter" || e.key === " ") && e.target.closest && e.target.closest("[data-script]")){
+    e.preventDefault(); openScript(+e.target.closest("[data-script]").dataset.script);
+  }
+});
+
+/* ── FEEDBACK FORM ───────────────────────────────────────────────────────────
+   With FEEDBACK_ENDPOINT set, this POSTs the response as JSON. Left empty, it
+   runs as a front-end prototype: the thank-you state shows and the payload is
+   logged to the console so you can see exactly what would be sent.            */
+const fbForm = $("#fbForm"), fbNote = $("#fbNote");
+fbForm.addEventListener("submit", async e=>{
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(fbForm).entries());
+  if(!d.name || !d.message){ fbNote.textContent = "A name and a few words are all I need."; return; }
+  const payload = { ...d, sentAt:new Date().toISOString() };
+  const done = () => {
+    fbForm.closest(".fb__panel").innerHTML =
+      `<div class="fb__done"><h4>Thank you.</h4><p>That's the part I can't get from watching it alone. I read everything that comes in.</p></div>`;
+  };
+  if(!FEEDBACK_ENDPOINT){ console.log("Feedback (not yet connected):", payload); done(); return; }
+  fbNote.textContent = "Sending…";
+  try{
+    const r = await fetch(FEEDBACK_ENDPOINT, {
+      method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(payload)
+    });
+    if(!r.ok) throw new Error(r.status);
+    done();
+  }catch(err){
+    fbNote.textContent = "That didn't send. Email it to me instead: " + String(SITE.socials.email).replace(/^mailto:/,"");
+  }
+});
+
+/* ── CONTACT FORM (opens the visitor's mail app) ─────────────────────────── */
+const form = $("#contactForm"), note = $("#formNote");
+form.addEventListener("submit", e=>{
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form).entries());
+  if(!d.name || !d.email || !d.message){ note.textContent = "Name, email and message are needed to send this."; return; }
+  const to = String(SITE.socials.email || SITE.email).replace(/^mailto:/,"");
+  const body = `${d.message}\n\n—\n${d.name}\n${d.email}`;
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent(d.subject || "A story for you")}&body=${encodeURIComponent(body)}`;
+  note.textContent = "Opening your mail app with the message ready to send.";
+});
+
+/* ── HERO TIMECODE ───────────────────────────────────────────────────────── */
+(function timecode(){
+  const el = $("#tc"); if(!el) return;
+  const start = Date.now(), pad = n => String(n).padStart(2,"0");
+  (function tick(){
+    const t = (Date.now()-start)/1000;
+    el.textContent = `${pad(Math.floor(t/3600))}:${pad(Math.floor(t/60)%60)}:${pad(Math.floor(t)%60)}:${pad(Math.floor((t%1)*24))}`;
+    setTimeout(tick, REDUCED ? 1000 : 42);
+  })();
+})();
+</script>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   THE SOUNDSTAGE — WebGL hero
+   A film reel turning under a hard crimson key light, two strips of film
+   waving through the dark, and dust in the beam.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function soundstage(){
+  const canvas = document.getElementById("stage");
+  const heroEl = document.querySelector(".hero");
+  if(!canvas || !heroEl || typeof THREE === "undefined") return;
+
+  let renderer;
+  try{
+    renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:!MOBILE, powerPreference:"high-performance" });
+  }catch(err){ return; }                      // no WebGL — the CSS hero still holds up
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, MOBILE ? 1.5 : 2));
+  const size = () => ({ w: heroEl.clientWidth, h: heroEl.clientHeight });
+  let { w, h } = size();
+  renderer.setSize(w, h, false);
+
+  const scene  = new THREE.Scene();
+  scene.fog    = new THREE.FogExp2(0x08080a, 0.05);
+  const camera = new THREE.PerspectiveCamera(40, w/h, 0.1, 120);
+  camera.position.set(0, 0.15, 9);
+
+  const world = new THREE.Group();
+  scene.add(world);
+
+  const C_CRIMSON = 0xA50F1B, C_EMBER = 0xE23B44, C_BONE = 0xF2ECE3;
+
+  /* ── LIGHTS ─────────────────────────────────────────────────────────── */
+  scene.add(new THREE.AmbientLight(0x0e0e14, 1.2));
+  const key = new THREE.DirectionalLight(C_CRIMSON, 2.6);   key.position.set(-5, 3.4, 4);
+  const rim = new THREE.DirectionalLight(C_BONE, 1.15);     rim.position.set(5.5, -1.4, -3.5);
+  const hot = new THREE.PointLight(C_EMBER, 9, 16, 2);      hot.position.set(3.4, 1.4, 2.8);
+  scene.add(key, rim, hot);
+
+  /* ── FILM REEL ──────────────────────────────────────────────────────── */
+  const reel  = new THREE.Group();
+  const metal = new THREE.MeshStandardMaterial({ color:0x2b2b32, metalness:.95, roughness:.32 });
+  const wrapM = new THREE.MeshStandardMaterial({ color:0x0c0c10, metalness:.55, roughness:.72 });
+  const faceM = new THREE.MeshStandardMaterial({ color:0x141419, metalness:.35, roughness:.88, side:THREE.DoubleSide });
+
+  [-0.33, 0.33].forEach(z => {
+    const flange = new THREE.Mesh(new THREE.TorusGeometry(2.15, .075, 10, 84), metal);
+    flange.position.z = z; reel.add(flange);
+
+    for(let i = 0; i < 6; i++){
+      const a = i * Math.PI / 3;
+      const spoke = new THREE.Mesh(new THREE.BoxGeometry(2.1, .12, .05), metal);
+      spoke.position.set(Math.cos(a) * 1.06, Math.sin(a) * 1.06, z);
+      spoke.rotation.z = a; reel.add(spoke);
+
+      const hole = new THREE.Mesh(new THREE.TorusGeometry(.44, .04, 8, 26), metal);
+      hole.position.set(Math.cos(a + .52) * 1.4, Math.sin(a + .52) * 1.4, z);
+      reel.add(hole);
+    }
+    const face = new THREE.Mesh(new THREE.RingGeometry(.44, 1.7, 56), faceM);
+    face.position.z = z * .93; reel.add(face);
+  });
+
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .8, 30), metal);
+  hub.rotation.x = Math.PI / 2; reel.add(hub);
+  const wound = new THREE.Mesh(new THREE.CylinderGeometry(1.7, 1.7, .6, 56, 1, true), wrapM);
+  wound.rotation.x = Math.PI / 2; reel.add(wound);
+
+  reel.rotation.set(0.2, -0.44, 0);
+  if(MOBILE){ reel.position.set(0.2, 1.5, -1.4); reel.scale.setScalar(.82); }
+  else      { reel.position.set(2.9, 0.55, 0); }
+  world.add(reel);
+
+  /* ── LENS GLOW (one flare, used sparingly) ──────────────────────────── */
+  const glowCanvas = document.createElement("canvas");
+  glowCanvas.width = glowCanvas.height = 128;
+  const gctx = glowCanvas.getContext("2d");
+  const grad = gctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+  grad.addColorStop(0,   "rgba(226,59,68,.85)");
+  grad.addColorStop(.28, "rgba(165,15,27,.30)");
+  grad.addColorStop(1,   "rgba(165,15,27,0)");
+  gctx.fillStyle = grad; gctx.fillRect(0, 0, 128, 128);
+  const glow = new THREE.Sprite(new THREE.SpriteMaterial({
+    map: new THREE.CanvasTexture(glowCanvas), blending: THREE.AdditiveBlending,
+    transparent: true, depthWrite: false, opacity: .55
+  }));
+  glow.scale.setScalar(MOBILE ? 9 : 13);
+  glow.position.copy(reel.position).add(new THREE.Vector3(-.7, .2, -2.2));
+  world.add(glow);
+
+  /* ── FILM STRIPS — shader ribbons with real sprocket perforations ───── */
+  const stripMat = (accent, opacity) => new THREE.ShaderMaterial({
+    transparent:true, depthWrite:false, side:THREE.DoubleSide,
+    uniforms:{
+      uTime:{ value:0 },
+      uBase:{ value:new THREE.Color(0x16161b) },
+      uAccent:{ value:new THREE.Color(accent) },
+      uOpacity:{ value:opacity }
+    },
+    vertexShader:`
+      uniform float uTime;
+      varying vec2 vUv;
+      varying float vShade;
+      void main(){
+        vUv = uv;
+        vec3 p = position;
+        float wave = sin(p.x * .52 + uTime * .34) * .62 + sin(p.x * .23 - uTime * .21) * .38;
+        p.z += wave;
+        p.y += sin(p.x * .3 + uTime * .26) * .3;
+        vShade = wave;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
+      }`,
+    fragmentShader:`
+      uniform vec3 uBase; uniform vec3 uAccent; uniform float uOpacity;
+      varying vec2 vUv; varying float vShade;
+      void main(){
+        float band = step(vUv.y, .17) + step(.83, vUv.y);
+        float sx   = fract(vUv.x * 74.0);
+        float hole = step(.3, sx) * step(sx, .7);
+        float perf = band * hole;
+        float lit  = smoothstep(-1.1, 1.4, vShade);
+        vec3  col  = mix(uBase, uAccent, lit * .55);
+        float fade = smoothstep(0.0, .1, vUv.x) * smoothstep(1.0, .9, vUv.x);
+        float a    = uOpacity * fade * (1.0 - perf * .96);
+        if(a < .01) discard;
+        gl_FragColor = vec4(col, a);
+      }`
+  });
+  const strips = [];
+  function addStrip(cfg){
+    const geo = new THREE.PlaneGeometry(22, cfg.width, MOBILE ? 90 : 200, 1);
+    const mesh = new THREE.Mesh(geo, stripMat(cfg.accent, cfg.opacity));
+    mesh.position.set(cfg.x, cfg.y, cfg.z);
+    mesh.rotation.set(cfg.rx, cfg.ry, cfg.rz);
+    world.add(mesh); strips.push(mesh);
+  }
+  addStrip({ width:1.15, x:-1.4, y:-1.9, z:-1.2, rx:.34, ry:.14, rz:-.14, accent:C_CRIMSON, opacity:.72 });
+  if(!MOBILE){
+    addStrip({ width:.85, x: 1.2, y: 2.5, z:-4.4, rx:-.26, ry:-.2, rz:.2, accent:C_EMBER, opacity:.4 });
+  }
+
+  /* ── LIGHT BEAMS ────────────────────────────────────────────────────── */
+  const beams = [];
+  if(!MOBILE){
+    const beamMat = () => new THREE.ShaderMaterial({
+      transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending,
+      uniforms:{ uColor:{ value:new THREE.Color(C_CRIMSON) }, uOpacity:{ value:.14 } },
+      vertexShader:`varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }`,
+      fragmentShader:`
+        uniform vec3 uColor; uniform float uOpacity; varying vec2 vUv;
+        void main(){
+          float along = pow(1.0 - vUv.y, 2.2);
+          float edge  = sin(vUv.x * 3.14159);
+          gl_FragColor = vec4(uColor, along * edge * uOpacity);
+        }`
+    });
+    [{ p:[-5.4, 4.6, -2], r:[0, 0, -0.62] }, { p:[5.2, 5.2, -5], r:[0.2, 0, 0.5] }].forEach(cfg => {
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(2.6, 13, 26, 1, true), beamMat());
+      beam.position.set(...cfg.p); beam.rotation.set(...cfg.r);
+      world.add(beam); beams.push(beam);
+    });
+  }
+
+  /* ── DUST ───────────────────────────────────────────────────────────── */
+  const COUNT = MOBILE ? 340 : 950;
+  const pos = new Float32Array(COUNT * 3);
+  const vel = new Float32Array(COUNT);
+  for(let i = 0; i < COUNT; i++){
+    pos[i*3]     = (Math.random() - .5) * 26;
+    pos[i*3 + 1] = (Math.random() - .5) * 15;
+    pos[i*3 + 2] = (Math.random() - .5) * 14 - 2;
+    vel[i] = .0016 + Math.random() * .006;
+  }
+  const dustGeo = new THREE.BufferGeometry();
+  dustGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({
+    color: 0xEDE5DA, size: MOBILE ? .035 : .028, sizeAttenuation: true,
+    transparent: true, opacity: .5, depthWrite: false, blending: THREE.AdditiveBlending
+  }));
+  world.add(dust);
+
+  /* ── MOTION ─────────────────────────────────────────────────────────── */
+  let mx = 0, my = 0, tmx = 0, tmy = 0, scrollN = 0, clock = new THREE.Clock();
+  if(!MOBILE){
+    window.addEventListener("pointermove", e => {
+      tmx = (e.clientX / window.innerWidth  - .5) * 2;
+      tmy = (e.clientY / window.innerHeight - .5) * 2;
+    }, { passive:true });
+  }
+  window.addEventListener("scroll", () => {
+    scrollN = Math.min(window.scrollY / Math.max(window.innerHeight, 1), 1.4);
+  }, { passive:true });
+
+  let visible = true;
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold:0 }).observe(heroEl);
+
+  function resize(){
+    const s = size(); w = s.w; h = s.h;
+    camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false);
+  }
+  let rzT; window.addEventListener("resize", () => { clearTimeout(rzT); rzT = setTimeout(resize, 160); });
+
+  function frame(){
+    requestAnimationFrame(frame);
+    if(!visible || document.hidden) return;
+
+    const t = clock.getElapsedTime();
+    mx += (tmx - mx) * .045;
+    my += (tmy - my) * .045;
+
+    reel.rotation.z += REDUCED ? 0 : .0019;
+    reel.position.y = (MOBILE ? 1.5 : .55) + Math.sin(t * .42) * .1;
+
+    strips.forEach((s, i) => {
+      s.material.uniforms.uTime.value = t + i * 8;
+      s.position.x = (i ? 1.2 : -1.4) + Math.sin(t * .1 + i) * .5;
+    });
+    beams.forEach((b, i) => { b.material.uniforms.uOpacity.value = .12 + Math.sin(t * .5 + i * 2) * .045; });
+
+    const p = dustGeo.attributes.position.array;
+    for(let i = 0; i < COUNT; i++){
+      p[i*3 + 1] += vel[i];
+      if(p[i*3 + 1] > 7.5) p[i*3 + 1] = -7.5;
+      p[i*3] += Math.sin(t * .22 + i) * .0009;
+    }
+    dustGeo.attributes.position.needsUpdate = true;
+
+    world.rotation.y = mx * .09;
+    world.rotation.x = my * .05;
+    camera.position.x = mx * .55;
+    camera.position.y = .15 - my * .35 - scrollN * 1.5;
+    camera.position.z = 9 + scrollN * 2.4;
+    camera.lookAt(0, -scrollN * .5, 0);
+
+    renderer.render(scene, camera);
+  }
+  frame();
+  requestAnimationFrame(() => canvas.classList.add("ready"));
+})();
+</script>
+</body>
+</html>
